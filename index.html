@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pochu's mochi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Press Start 2P', cursive;
+            background-image: url('https://i.pinimg.com/736x/eb/1f/03/eb1f03e2f17afc7023350dbfacbb54a6.jpg');
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 90vw;
+            max-width: 500px;
+            border: 5px solid #d8f3dc;
+            background-color: #e8aeb7;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .title {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #fff;
+            font-size: clamp(12px, 3.6vw, 20px);
+        }
+
+        .game-area {
+            position: relative;
+            width: 100%;
+            padding-top: 106%;
+            background-image: url('mochi background.jpg');
+            background-position: center;
+            background-size: cover;
+            border: 5px solid #d8f3dc;
+            border-radius: 4px;
+            overflow: visible;
+        }
+
+        .layer {
+            position: absolute;
+            display: block;
+        }
+
+        .layer img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .plate {
+            top: 32%;
+            left: 50%;
+            width: 73.4%;
+            transform: translateX(-50%);
+        }
+
+        .mochi {
+            top: 26.8%;
+            left: 50%;
+            width: 61.6%;
+            transform: translateX(-50%);
+        }
+
+        .syrup {
+            top: 28%;
+            left: 50%;
+            width: 44.8%;
+            transform: translateX(-50%);
+        }
+
+        .icing {
+            top: 7.9%;
+            left: 21%;
+            width: 61.1%;
+        }
+
+        .fruit {
+            top: 26.3%;
+            left: 53.2%;
+            width: 8.4%;
+        }
+
+        .buttons {
+            margin-top: 1rem;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .button {
+            flex: 1 1 auto;
+            max-width: 80px;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+
+        .button img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .button:hover {
+            transform: scale(1.05);
+        }
+
+        .instructions-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 240, 246, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            animation: fadeIn 0.7s ease;
+        }
+
+        .instructions-card {
+            background-color: #fff;
+            border: 3px solid #d8f3dc;
+            border-radius: 16px;
+            padding: 1.5rem;
+            max-width: 400px;
+            text-align: center;
+            font-size: clamp(10px, 3vw, 14px);
+            color: #444;
+            line-height: 1.5;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .instructions-card strong {
+            color: #e76f9c;
+        }
+
+        .close-btn {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 10px;
+            background-color: #d8f3dc;
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(9px, 2.5vw, 12px);
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background-color: #c2e9c9;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+
+
+        @media (max-width: 400px) {
+            .button {
+                max-width: 60px;
+            }
+
+            .title {
+                font-size: clamp(10px, 4vw, 16px);
+            }
+        }
+
+        .bounce {
+            animation: bounce 0.5s ease;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: scale(0.9);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="title">
+            <h1>pochu's mochi</h1>
+        </div>
+        <div class="instructions-overlay" id="instructions">
+            <div class="instructions-card">
+                <p>
+                    <strong>hbd pochu! 🎉</strong><br>
+                    for your birthday, i made you this web game where you can decorate your own mochi.<br>
+                    just click the buttons to change the mochi, add icing, syrup, and toppings.<br>
+                    click each button as many times as you want, each click gives you a new flavor! 💕<br><br>
+                    – kimmy
+                </p>
+                <button class="close-btn" onclick="hideInstructions()">done reading</button>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <div class="layer plate">
+                <img src="plate-removebg-preview.png" alt="plate">
+            </div>
+            <div class="layer mochi">
+                <img id="mochi1" src="strawberry_mochi-removebg-preview.png" alt="mochi">
+            </div>
+            <div class="layer syrup">
+                <img id="syrup1">
+            </div>
+            <div class="layer icing">
+                <img id="icing1">
+            </div>
+            <div class="layer fruit">
+                <img id="fruit1">
+            </div>
+        </div>
+
+        <div class="buttons">
+            <div class="button">
+                <img onclick="changeMochi()" src="mochi_button-removebg-preview.png" alt="mochi button">
+            </div>
+            <div class="button">
+                <img onclick="changeIcing()" src="icing_button-removebg-preview.png" alt="icing button">
+            </div>
+            <div class="button">
+                <img onclick="changeSyrup()" src="syrup_button-removebg-preview.png" alt="syrup button">
+            </div>
+            <div class="button">
+                <img onclick="changeFruit()" src="fruit_button-removebg-preview.png" alt="fruit button">
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+<script>
+    function hideInstructions() {
+        document.getElementById("instructions").style.display = "none";
+    }
+
+
+    const mochiFlavors = ["strawberry_mochi-removebg-preview.png", "matcha_mochi-removebg-preview.png", "blueberry_mochi-removebg-preview.png", "mango_mochi-removebg-preview.png", "ube_mochi-removebg-preview.png"];
+    const syrupFlavors = ["vanilla_syrup-removebg-preview.png", "choco_syrup-removebg-preview.png", "blue_syrup-removebg-preview.png", "mango_syrup-removebg-preview.png", "red_syrup-removebg-preview.png"];
+    const icingFlavors = ["vanilla_icing-removebg-preview.png", "mocha_icing-removebg-preview.png", "strawberry_icing-removebg-preview.png"];
+    const fruitTop = ["strawberry_slice-removebg-preview.png", "two_blueberries-removebg-preview.png", "mango-removebg-preview.png", "mint-removebg-preview.png", "oreo-removebg-preview.png"];
+
+
+    let currentMochi = 0;
+    let currentSyrup = -1;
+    let currentIcing = -1;
+    let currentFruit = -1;
+
+    function changeMochi() {
+        currentMochi = (currentMochi + 1) % mochiFlavors.length;
+        const mochiImg = document.getElementById("mochi1");
+
+
+        if (mochiFlavors[currentMochi]) {
+            mochiImg.src = mochiFlavors[currentMochi];
+            mochiImg.style.display = "block";
+        } else {
+            mochiImg.style.display = "none";
+        }
+
+        mochiImg.classList.add("bounce");
+        setTimeout(() => mochiImg.classList.remove("bounce"), 500);
+    }
+
+    function changeIcing() {
+        currentIcing = (currentIcing + 1) % icingFlavors.length;
+        const icingImg = document.getElementById("icing1");
+
+
+        if (icingFlavors[currentIcing]) {
+            icingImg.src = icingFlavors[currentIcing];
+            icingImg.style.display = "block";
+        } else {
+            icingImg.style.display = "none";
+        }
+
+        icingImg.classList.add("bounce");
+        setTimeout(() => icingImg.classList.remove("bounce"), 500);
+    }
+
+    function changeSyrup() {
+        currentSyrup = (currentSyrup + 1) % syrupFlavors.length;
+        const syrupImg = document.getElementById("syrup1");
+
+
+        if (syrupFlavors[currentSyrup]) {
+            syrupImg.src = syrupFlavors[currentSyrup];
+            syrupImg.style.display = "block";
+        } else {
+            syrupImg.style.display = "none";
+        }
+
+        syrupImg.classList.add("bounce");
+        setTimeout(() => syrupImg.classList.remove("bounce"), 500);
+    }
+
+    function changeFruit() {
+        currentFruit = (currentFruit + 1) % fruitTop.length;
+        const fruitImg = document.getElementById("fruit1");
+
+        if (fruitTop[currentFruit]) {
+            fruitImg.src = fruitTop[currentFruit];
+            fruitImg.style.display = "block";
+        } else {
+            fruitImg.style.display = "none";
+        }
+
+        fruitImg.classList.add("bounce");
+        setTimeout(() => fruitImg.classList.remove("bounce"), 500);
+    }
+
+
+</script>
